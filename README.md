@@ -2,6 +2,8 @@
 
 画画的**练习记录与判据**工具 —— 不是生图工具。
 
+**中文** | [English](README.en.md)
+
 <table>
   <tr>
     <td align="center"><img src="examples/example_canvas.png" width="220"><br><sub>① 输入画布（形状）</sub></td>
