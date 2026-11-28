@@ -1,0 +1,18 @@
+# 状态数据（工具会写，别提交）
+.dsh/
+art-data/
+learn-data/
+*.log
+
+# 生成物
+outline.png
+*.tmp
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
