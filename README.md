@@ -1,6 +1,14 @@
 # drawing-practice-tools
 
-画画的**练习记录与判据**工具——不是生图工具。
+画画的**练习记录与判据**工具 —— 不是生图工具。
+
+<table>
+  <tr>
+    <td align="center"><img src="examples/example_canvas.png" width="220"><br><sub>① 输入画布（形状）</sub></td>
+    <td align="center"><img src="examples/example_outline.png" width="220"><br><sub>② outline.py 描出线稿</sub></td>
+    <td align="center"><img src="examples/example_result.png" width="220"><br><sub>③ ControlNet 锁形填色</sub></td>
+  </tr>
+</table>
 
 > 会画 100 张不等于在练。这个仓库解决的是：**怎么用数字判断「这一版到底练到没有」。**
 
@@ -67,7 +75,7 @@ python -c "import json; from practice.outline import render_outline; \
 c=json.load(open('examples/canvas.example.json',encoding='utf-8')); \
 render_outline(c, width=2, size=512, skip_guides=False).save('outline.png')"
 
-# 2) 记一版（数据落在 ~/.dsh/art，或 ART_HOME 指定的目录）
+# 2) 记一版（数据落在 ~/.art-practice/art，或 ART_HOME 指定的目录）
 python -m practice.art version \
   --intent "这版只改发梢亮度" \
   --issue "发梢比脸亮一档，抢眼了" \
@@ -76,7 +84,7 @@ python -m practice.art version \
 python -m practice.art pace --days 7
 python -m practice.art streak --days 7
 
-# 3) 看学习进度（数据落在 ~/.dsh/learn，或 LEARN_HOME）
+# 3) 看学习进度（数据落在 ~/.art-practice/learn，或 LEARN_HOME）
 python -m practice.learn status
 ```
 

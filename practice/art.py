@@ -18,7 +18,7 @@
   art.py review [--days 7]                   最近几天的复盘（每次开工先看这个）
   art.py log [--n 20]                        原始流水
 
-数据都在 ~/.dsh/art/（refs 存图，log.jsonl 存事件），纯文本，谁都能读。
+数据默认在 ~/.art-practice/art/（refs 存图，log.jsonl 存事件），纯文本，谁都能读。
 """
 
 import argparse
@@ -30,10 +30,10 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 HOME = Path(os.path.expanduser("~"))
-ROOT = Path(os.environ.get("ART_HOME") or (HOME / ".dsh" / "art"))
+ROOT = Path(os.environ.get("ART_HOME") or (HOME / ".art-practice" / "art"))
 REFS = ROOT / "refs"
 LOG = ROOT / "log.jsonl"
-SKETCH = HOME / ".dsh" / "sketch"
+SKETCH = Path(os.environ.get("SKETCH_HOME") or (HOME / ".art-practice" / "sketch"))
 
 
 def ensure():

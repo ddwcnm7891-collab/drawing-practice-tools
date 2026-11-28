@@ -22,7 +22,7 @@
   learn.py status [--title 体积感]
   learn.py topics
 
-数据在 ~/.dsh/learn/state.json（LEARN_HOME 可覆盖，测试必须用）。
+数据默认在 ~/.art-practice/learn/state.json（LEARN_HOME 可覆盖，测试必须用）。
 """
 
 import argparse
@@ -39,7 +39,7 @@ try:
 except Exception:
     pass
 
-HOME = Path(os.environ.get("LEARN_HOME") or (Path.home() / ".dsh" / "learn"))
+HOME = Path(os.environ.get("LEARN_HOME") or (Path.home() / ".art-practice" / "learn"))
 STATE = HOME / "state.json"
 
 # 盒子 0..5 对应的间隔（天）。答对升一格，答错退到 0。
