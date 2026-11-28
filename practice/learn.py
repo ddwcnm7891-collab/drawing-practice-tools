@@ -202,7 +202,7 @@ def cmd_card(a, st):
     cid = st["next_id"]
     st["next_id"] += 1
     st["cards"].append({"id": cid, "topic": t["title"], "q": q, "a": ans,
-                        "by": (a.by or "她"), "box": 0, "due": today().isoformat(),
+                        "by": (a.by or "self"), "box": 0, "due": today().isoformat(),
                         "right": 0, "wrong": 0, "asked": 0, "last": None})
     save(st)
     return out({"id": cid, "topic": t["title"],

@@ -1,24 +1,24 @@
-# practice-loop
+# drawing-practice-tools
 
-给 agent 的**可测练习回路**——不是生图工具。
+画画的**练习记录与判据**工具——不是生图工具。
 
-> 会画 100 张不等于在练。这个仓库解决的是：**怎么知道一个 agent 是真的在练，还是在假装练。**
+> 会画 100 张不等于在练。这个仓库解决的是：**怎么用数字判断「这一版到底练到没有」。**
 
 ---
 
-## 它由三件东西组成
+## 三个工具，三条判据
 
 | 文件 | 干什么 | 判据 |
 |---|---|---|
-| `practice/art.py` | 管「练」：一版一条命令记完意图/问题/判定 | `pace` 的版数应等于实际画的版数 |
+| `practice/art.py` | 管「练」：一版一条命令记完意图 / 问题 / 判定 | `pace` 的版数应等于实际画的版数 |
 | `practice/learn.py` | 管「学」：复述 + 隔几天还能答对 | 一天最多 5 道；会答还要 `apply` 到产出上 |
-| `practice/outline.py` | 管「手」：把形状导成干净线稿，交给 ControlNet 锁形 | 线覆盖率 / 可疑辅助线 |
+| `practice/outline.py` | 管「线稿」：把形状导成干净线稿，交给 ControlNet 锁形 | 线覆盖率 / 可疑辅助线 |
 
-**三条互不替代**：练的成果是产出量，学的成果是延迟检验，手的成果是"形能被别人复现"。
+**三条互不替代**：练的成果是产出量，学的成果是延迟检验，线稿的成果是"形能被别人复现"。
 
 ## 为什么要有 `pace` 这种东西
 
-一个 agent 可以写「今天画了三版，很有收获」——这句话没有任何判据能推翻它。
+画完写一句「今天画了三版，很有收获」——这句话没有任何判据能推翻它。
 
 所以这里的每个数字都必须能被外部核对：
 
@@ -29,10 +29,10 @@ streak   按天列 参考 / 迭代 / critique / 教程 四条线，断没断一�
 compare  和一张参考图比"像不像"，不是"好不好"
 ```
 
-**"具体"的标准写死在工具里**：`不好看` 会被拒收，`左眼比右眼高约 6 像素` 才收。
+**「具体」的标准写死在工具里**：`不好看` 会被拒收，`左眼比右眼高约 6 像素` 才收。
 说不出具体差在哪，就等于没看见。
 
-## 为什么学要用"隔几天还能答对"
+## 为什么学要用「隔几天还能答对」
 
 存了笔记不算学会。学会只有两条：
 
@@ -42,7 +42,7 @@ compare  和一张参考图比"像不像"，不是"好不好"
 再加一条硬约束：**一天最多 5 道**。一天刷完测出来的只是短期记忆。
 还有一条最容易漏的：**会答之后必须在产出上用出来一次**（`apply`），否则 `status` 会点你「嘴上会不算会用」。
 
-## 为什么线稿要"描轮廓"而不是"抽边缘"
+## 为什么线稿要「描轮廓」而不是「抽边缘」
 
 对成品图抽边缘，会把**色块之间的接缝**当成线；模型看到这些线，就会在接缝处画一道分界线。
 
@@ -67,7 +67,7 @@ python -c "import json; from practice.outline import render_outline; \
 c=json.load(open('examples/canvas.example.json',encoding='utf-8')); \
 render_outline(c, width=2, size=512, skip_guides=False).save('outline.png')"
 
-# 2) 练一版（数据落在 ~/.dsh/art，或 ART_HOME 指定的目录）
+# 2) 记一版（数据落在 ~/.dsh/art，或 ART_HOME 指定的目录）
 python -m practice.art version \
   --intent "这版只改发梢亮度" \
   --issue "发梢比脸亮一档，抢眼了" \
@@ -76,7 +76,7 @@ python -m practice.art version \
 python -m practice.art pace --days 7
 python -m practice.art streak --days 7
 
-# 3) 考一道（数据落在 ~/.dsh/learn，或 LEARN_HOME）
+# 3) 看学习进度（数据落在 ~/.dsh/learn，或 LEARN_HOME）
 python -m practice.learn status
 ```
 
@@ -99,8 +99,8 @@ python t2i.py --prompt "1girl, ..." --lines outline.png --no-style --out result.
 
 ## 我们不包含什么
 
-- **任何模型权重**。没有 LoRA、没有底模、没有 ControlNet 文件。想复现风格，用你自己的素材训。
-- **任何人的日记、prompt 记录、私人数据**。
+- **任何模型权重**。没有 LoRA、没有底模、没有 ControlNet 文件。想复现某种画风，用你自己的素材训。
+- **任何私人数据**（日记、prompt 记录、账号信息）。
 - 任何第三方画作的衍生权重。
 
 ## License
