@@ -68,6 +68,30 @@ suggested skip: --skip 3
 
 **A guide line that leaks into the line art gets read as a hair part** — in a real case, all 5 test samples did exactly that.
 
+## Example gallery: same style, different content
+
+Six renders of **one style** — only pose, content and lighting change; the face and the grey palette stay.
+
+> **Generated with Qwen-Image 2.1, purely to show how far a style can be pinned down.
+> Not hand-drawn, and not the output of this repo.** This repo ships criteria (practice / learning / line art), not images.
+
+<table>
+  <tr>
+    <td align="center"><img src="examples/style-gallery/g5_reaching.webp" width="200"><br><sub>① reaching</sub></td>
+    <td align="center"><img src="examples/style-gallery/g1_standing.webp" width="200"><br><sub>② standing</sub></td>
+    <td align="center"><img src="examples/style-gallery/g2_portrait.webp" width="200"><br><sub>③ profile</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="examples/style-gallery/g3_sitting.webp" width="200"><br><sub>④ sitting</sub></td>
+    <td align="center"><img src="examples/style-gallery/g4_looking_back.webp" width="200"><br><sub>⑤ looking back</sub></td>
+    <td align="center"><img src="examples/style-gallery/g6_hands_in_pockets.webp" width="200"><br><sub>⑥ full body</sub></td>
+  </tr>
+</table>
+
+**Why these images**: what makes a training run worth it is never how good one image looks, but
+**whether it is still the same style after the content changes**. Comparing inside one set beats
+looking at ten individually impressive images.
+
 ## Quick start
 
 ```bash

@@ -67,6 +67,29 @@ compare  和一张参考图比"像不像"，不是"好不好"
 
 **辅助线进了线稿，模型会把它读成发缝**——这一点在真实用例里 5 张样图全中。
 
+## 效果示例：同一个风格，换内容还是它
+
+下面 6 张是同一套风格的出图对照——只换姿势、内容和光线，脸与调子保持一致。
+
+> **这些图由 Qwen-Image 2.1 生成，仅用于演示「一个风格能被固定到什么程度」；
+> 不是手绘，也不是本仓库的输出。** 本仓库产出的是判据，不产出图片。
+
+<table>
+  <tr>
+    <td align="center"><img src="examples/style-gallery/g5_reaching.webp" width="200"><br><sub>① 伸手</sub></td>
+    <td align="center"><img src="examples/style-gallery/g1_standing.webp" width="200"><br><sub>② 站姿</sub></td>
+    <td align="center"><img src="examples/style-gallery/g2_portrait.webp" width="200"><br><sub>③ 侧脸</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="examples/style-gallery/g3_sitting.webp" width="200"><br><sub>④ 坐姿</sub></td>
+    <td align="center"><img src="examples/style-gallery/g4_looking_back.webp" width="200"><br><sub>⑤ 回望</sub></td>
+    <td align="center"><img src="examples/style-gallery/g6_hands_in_pockets.webp" width="200"><br><sub>⑥ 全身</sub></td>
+  </tr>
+</table>
+
+**为什么放这几张**：判断一次训练值不值，靠的从来不是单张多好看，而是**换内容之后还是不是它**。
+同一组里横向比对，比看十张单独"惊艳"的图有用得多。
+
 ## 快速开始
 
 ```bash
